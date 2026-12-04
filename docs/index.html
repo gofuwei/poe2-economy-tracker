@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+    <html style="height: 100%; margin: 0; padding: 0;">
+    <head>
+        <meta charset="utf-8">
+        <title>PoE2 经济看板 (测试版)</title>
+        <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+        <style>
+            body { font-family: Arial, sans-serif; background-color: #1a1a1a; color: #ddd; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; padding: 15px; margin: 0; overflow: hidden; }
+            h2 { margin: 0 0 10px 0; font-size: 20px; }
+            .tabs { margin-bottom: 15px; flex-shrink: 0; }
+            .tab-btn { padding: 8px 16px; margin-right: 5px; background: #333; color: white; border: none; cursor: pointer; border-radius: 5px; font-size: 14px;}
+            .tab-btn.active { background: #0078D7; }
+            .table-wrapper { flex: 1; overflow-y: auto; border: 1px solid #444; margin-bottom: 15px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 10px; border: 1px solid #444; text-align: left; }
+            th { background-color: #222; font-weight: bold; cursor: pointer; user-select: none; position: sticky; top: 0; z-index: 10; }
+            th:hover { background-color: #333; }
+            tr:hover { background-color: #333; cursor: pointer; }
+            #chart-container { height: 350px; background: #fff; border-radius: 8px; padding: 10px; box-sizing: border-box; flex-shrink: 0; }
+        </style>
+    </head>
+    <body>
+        <h2>PoE2 经济看板 (暂未汉化)</h2>
+        <div class="tabs" id="tabs"></div>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>物品名称 (English)</th>
+                        <th onclick="changeSort('latest_price')">单价 (原值) <span id="sort-icon-price"></span></th>
+                        <th onclick="changeSort('latest_trades')">每小时估算成交件数 <span id="sort-icon-trades"></span></th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+        
+        <div id="chart-container"></div>
+
+        <script>
+            const dashboardData = {"通货": [{"name": "Exalted Orb", "latest_price": 0.0024, "latest_trades": 66666.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0024], "est_trades": [66666.0]}}, {"name": "Chaos Orb", "latest_price": 0.0797, "latest_trades": 65817.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0797], "est_trades": [65817.0]}}, {"name": "vaal", "latest_price": 0.016, "latest_trades": 15717.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.016], "est_trades": [15717.0]}}, {"name": "Divine Orb", "latest_price": 1.0, "latest_trades": 5243.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [1.0], "est_trades": [5243.0]}}, {"name": "alch", "latest_price": 0.0078, "latest_trades": 2123.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0078], "est_trades": [2123.0]}}, {"name": "greater-chaos-orb", "latest_price": 0.2948, "latest_trades": 1953.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.2948], "est_trades": [1953.0]}}, {"name": "annul", "latest_price": 0.2308, "latest_trades": 1895.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.2308], "est_trades": [1895.0]}}, {"name": "regal", "latest_price": 0.0048, "latest_trades": 1822.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0048], "est_trades": [1822.0]}}, {"name": "scrap", "latest_price": 0.0125, "latest_trades": 1385.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0125], "est_trades": [1385.0]}}, {"name": "greater-orb-of-augmentation", "latest_price": 0.0035, "latest_trades": 1293.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0035], "est_trades": [1293.0]}}, {"name": "aug", "latest_price": 0.0018, "latest_trades": 918.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0018], "est_trades": [918.0]}}, {"name": "gcp", "latest_price": 0.0493, "latest_trades": 831.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0493], "est_trades": [831.0]}}, {"name": "greater-exalted-orb", "latest_price": 0.0488, "latest_trades": 724.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0488], "est_trades": [724.0]}}, {"name": "perfect-orb-of-augmentation", "latest_price": 0.2149, "latest_trades": 720.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.2149], "est_trades": [720.0]}}, {"name": "whetstone", "latest_price": 0.009, "latest_trades": 629.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.009], "est_trades": [629.0]}}, {"name": "wisdom", "latest_price": 0.0, "latest_trades": 612.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0], "est_trades": [612.0]}}, {"name": "greater-orb-of-transmutation", "latest_price": 0.0126, "latest_trades": 556.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0126], "est_trades": [556.0]}}, {"name": "transmute", "latest_price": 0.0025, "latest_trades": 403.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0025], "est_trades": [403.0]}}, {"name": "artificers", "latest_price": 0.0302, "latest_trades": 329.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0302], "est_trades": [329.0]}}, {"name": "perfect-jewellers-orb", "latest_price": 0.63, "latest_trades": 282.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.63], "est_trades": [282.0]}}, {"name": "perfect-exalted-orb", "latest_price": 3.64, "latest_trades": 272.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [3.64], "est_trades": [272.0]}}, {"name": "chance", "latest_price": 0.0448, "latest_trades": 234.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0448], "est_trades": [234.0]}}, {"name": "etcher", "latest_price": 0.0709, "latest_trades": 202.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0709], "est_trades": [202.0]}}, {"name": "perfect-regal-orb", "latest_price": 0.1073, "latest_trades": 178.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1073], "est_trades": [178.0]}}, {"name": "vaal-armourers-infuser", "latest_price": 0.9533, "latest_trades": 174.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.9533], "est_trades": [174.0]}}, {"name": "perfect-orb-of-transmutation", "latest_price": 0.0344, "latest_trades": 125.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0344], "est_trades": [125.0]}}, {"name": "bauble", "latest_price": 0.0108, "latest_trades": 97.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0108], "est_trades": [97.0]}}, {"name": "fracturing-orb", "latest_price": 9.1, "latest_trades": 94.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [9.1], "est_trades": [94.0]}}, {"name": "vaal-blacksmiths-infuser", "latest_price": 0.61, "latest_trades": 82.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.61], "est_trades": [82.0]}}, {"name": "perfect-chaos-orb", "latest_price": 14.18, "latest_trades": 78.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [14.18], "est_trades": [78.0]}}, {"name": "architects-orb", "latest_price": 17.07, "latest_trades": 65.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [17.07], "est_trades": [65.0]}}, {"name": "core-destabiliser", "latest_price": 0.9619, "latest_trades": 61.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.9619], "est_trades": [61.0]}}, {"name": "greater-jewellers-orb", "latest_price": 0.0425, "latest_trades": 46.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0425], "est_trades": [46.0]}}, {"name": "vaal-cultivation-orb", "latest_price": 3.14, "latest_trades": 40.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [3.14], "est_trades": [40.0]}}, {"name": "greater-regal-orb", "latest_price": 0.0279, "latest_trades": 37.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0279], "est_trades": [37.0]}}, {"name": "vaal-arcanists-infuser", "latest_price": 0.1561, "latest_trades": 34.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1561], "est_trades": [34.0]}}, {"name": "crystallised-corruption", "latest_price": 5.35, "latest_trades": 33.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [5.35], "est_trades": [33.0]}}, {"name": "ancient-infuser", "latest_price": 0.5867, "latest_trades": 25.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.5867], "est_trades": [25.0]}}, {"name": "cryptic-key", "latest_price": 0.2481, "latest_trades": 22.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.2481], "est_trades": [22.0]}}, {"name": "vaal-catalysing-infuser", "latest_price": 8.63, "latest_trades": 18.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [8.63], "est_trades": [18.0]}}, {"name": "orb-of-extraction", "latest_price": 2.39, "latest_trades": 12.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [2.39], "est_trades": [12.0]}}, {"name": "lesser-jewellers-orb", "latest_price": 0.0008, "latest_trades": 8.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0008], "est_trades": [8.0]}}, {"name": "vaal-siphoner", "latest_price": 0.0357, "latest_trades": 4.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0357], "est_trades": [4.0]}}, {"name": "hinekoras-lock", "latest_price": 2514.0, "latest_trades": 2.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [2514.0], "est_trades": [2.0]}}, {"name": "kopecs-orb-of-sacrifice", "latest_price": 0.2708, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.2708], "est_trades": [1.0]}}, {"name": "chance-shard", "latest_price": 0.0008, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0008], "est_trades": [1.0]}}, {"name": "kamasas-orb-of-sacrifice", "latest_price": 0.7, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.7], "est_trades": [1.0]}}, {"name": "mirror", "latest_price": 7730.0, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [7730.0], "est_trades": [1.0]}}, {"name": "artificers-shard", "latest_price": 0.0071, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0071], "est_trades": [0.0]}}, {"name": "regal-shard", "latest_price": 0.0165, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0165], "est_trades": [0.0]}}, {"name": "transmutation-shard", "latest_price": 0.0024, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0024], "est_trades": [0.0]}}, {"name": "yaomacs-orb-of-sacrifice", "latest_price": 2.04, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [2.04], "est_trades": [0.0]}}, {"name": "yuguls-orb-of-sacrifice", "latest_price": 0.0956, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0956], "est_trades": [0.0]}}], "先祖秘藏": [{"name": "expedition-logbook", "latest_price": 0.3236, "latest_trades": 102.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.3236], "est_trades": [102.0]}}, {"name": "uhtreds-saga", "latest_price": 1.41, "latest_trades": 21.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [1.41], "est_trades": [21.0]}}, {"name": "crackling-flux", "latest_price": 0.1217, "latest_trades": 19.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1217], "est_trades": [19.0]}}, {"name": "blazing-flux", "latest_price": 0.1, "latest_trades": 15.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1], "est_trades": [15.0]}}, {"name": "chilling-flux", "latest_price": 0.0448, "latest_trades": 11.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0448], "est_trades": [11.0]}}, {"name": "void-flux", "latest_price": 0.1, "latest_trades": 8.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1], "est_trades": [8.0]}}, {"name": "olroths-saga", "latest_price": 0.4447, "latest_trades": 8.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.4447], "est_trades": [8.0]}}, {"name": "voranas-saga", "latest_price": 0.1357, "latest_trades": 4.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1357], "est_trades": [4.0]}}, {"name": "perfect-flux", "latest_price": 85.86, "latest_trades": 3.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [85.86], "est_trades": [3.0]}}, {"name": "medveds-saga", "latest_price": 0.6207, "latest_trades": 3.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.6207], "est_trades": [3.0]}}, {"name": "thaumaturgic-flux-19", "latest_price": 0.1593, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1593], "est_trades": [0.0]}}, {"name": "thaumaturgic-flux-20", "latest_price": 3.0, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [3.0], "est_trades": [0.0]}}, {"name": "thaumaturgic-flux-15", "latest_price": 1.0, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [1.0], "est_trades": [0.0]}}, {"name": "thaumaturgic-flux-18", "latest_price": 1.0, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [1.0], "est_trades": [0.0]}}, {"name": "thaumaturgic-flux-16", "latest_price": 0.0307, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0307], "est_trades": [0.0]}}, {"name": "thaumaturgic-flux-17", "latest_price": 0.224, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.224], "est_trades": [0.0]}}], "维金": [{"name": "verisium", "latest_price": 0.0001, "latest_trades": 205275.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0001], "est_trades": [205275.0]}}, {"name": "liquid-verisium", "latest_price": 0.0649, "latest_trades": 575.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0649], "est_trades": [575.0]}}, {"name": "exceptional-verisium", "latest_price": 0.0696, "latest_trades": 103.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0696], "est_trades": [103.0]}}, {"name": "sovereign-alloy", "latest_price": 1.4, "latest_trades": 20.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [1.4], "est_trades": [20.0]}}, {"name": "medveds-crest-of-the-circle", "latest_price": 0.0248, "latest_trades": 20.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0248], "est_trades": [20.0]}}, {"name": "expansive-alloy", "latest_price": 0.9683, "latest_trades": 10.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.9683], "est_trades": [10.0]}}, {"name": "swift-alloy", "latest_price": 0.3333, "latest_trades": 10.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.3333], "est_trades": [10.0]}}, {"name": "voranas-crest-of-the-scythe", "latest_price": 0.0333, "latest_trades": 5.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0333], "est_trades": [5.0]}}, {"name": "olroths-crest-of-the-sun", "latest_price": 0.3793, "latest_trades": 4.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.3793], "est_trades": [4.0]}}, {"name": "uhtreds-crest-of-the-chalice", "latest_price": 0.1667, "latest_trades": 4.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1667], "est_trades": [4.0]}}, {"name": "transcendent-alloy", "latest_price": 1.0, "latest_trades": 3.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [1.0], "est_trades": [3.0]}}, {"name": "runic-alloy", "latest_price": 0.2389, "latest_trades": 3.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.2389], "est_trades": [3.0]}}, {"name": "celestial-alloy", "latest_price": 3.07, "latest_trades": 2.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [3.07], "est_trades": [2.0]}}, {"name": "adaptive-alloy", "latest_price": 0.1277, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.1277], "est_trades": [1.0]}}, {"name": "veridical-starlit-ore", "latest_price": 0.0797, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0797], "est_trades": [1.0]}}, {"name": "cyclonic-alloy", "latest_price": 0.0254, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0254], "est_trades": [1.0]}}, {"name": "mystic-alloy", "latest_price": 0.0507, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0507], "est_trades": [1.0]}}, {"name": "the-runebinders-alloy", "latest_price": 0.8563, "latest_trades": 1.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.8563], "est_trades": [1.0]}}, {"name": "revered-starlit-ore", "latest_price": 10.0, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [10.0], "est_trades": [0.0]}}, {"name": "venerable-starlit-ore", "latest_price": 1.0, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [1.0], "est_trades": [0.0]}}, {"name": "prismatic-alloy", "latest_price": 0.0236, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0236], "est_trades": [0.0]}}, {"name": "protective-alloy", "latest_price": 0.0212, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.0212], "est_trades": [0.0]}}, {"name": "warding-starlit-ore", "latest_price": 0.5576, "latest_trades": 0.0, "history": {"time": ["2026-12-04 16:20:19"], "price": [0.5576], "est_trades": [0.0]}}]};
+            let currentCategory = Object.keys(dashboardData)[0] || "";
+            let currentChart = null;
+            let sortColumn = 'latest_trades';
+            let sortAscending = false;
+
+            function changeSort(col) {
+                if (sortColumn === col) { sortAscending = !sortAscending; } 
+                else { sortColumn = col; sortAscending = false; }
+                renderTable();
+            }
+
+            function updateSortIcons() {
+                document.getElementById('sort-icon-price').innerText = '';
+                document.getElementById('sort-icon-trades').innerText = '';
+                let icon = sortAscending ? '▲' : '▼';
+                if (sortColumn === 'latest_price') document.getElementById('sort-icon-price').innerText = icon;
+                if (sortColumn === 'latest_trades') document.getElementById('sort-icon-trades').innerText = icon;
+            }
+
+            function renderTabs() {
+                const tabsDiv = document.getElementById('tabs');
+                tabsDiv.innerHTML = '';
+                Object.keys(dashboardData).forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = 'tab-btn' + (cat === currentCategory ? ' active' : '');
+                    btn.innerText = cat;
+                    btn.onclick = () => { currentCategory = cat; renderTabs(); renderTable(); };
+                    tabsDiv.appendChild(btn);
+                });
+            }
+
+            function renderTable() {
+                const tbody = document.getElementById('table-body');
+                tbody.innerHTML = '';
+                let catData = [...(dashboardData[currentCategory] || [])];
+                if (catData.length === 0) return;
+                
+                catData.sort((a, b) => {
+                    let valA = a[sortColumn];
+                    let valB = b[sortColumn];
+                    return sortAscending ? valA - valB : valB - valA;
+                });
+
+                updateSortIcons();
+
+                catData.forEach((item, index) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${item.name}</td>
+                        <td>${item.latest_price.toFixed(2)}</td>
+                        <td>${item.latest_trades.toFixed(0)}</td>
+                    `;
+                    tr.onclick = () => renderChart(item);
+                    if (index === 0) { setTimeout(() => renderChart(item), 100); }
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function renderChart(item) {
+                const chartDom = document.getElementById('chart-container');
+                if (!currentChart) { currentChart = echarts.init(chartDom); }
+                const hist = item.history;
+                
+                const option = {
+                    title: { text: item.name + ' 历史走势', left: 'center', top: 0, textStyle: {fontSize: 16} },
+                    tooltip: { trigger: 'axis' },
+                    legend: { data: ['单价', '估算成交件数'], top: 25 },
+                    grid: { top: 70, bottom: 30, left: 50, right: 50 },
+                    xAxis: { type: 'category', data: hist.time },
+                    yAxis: [
+                        { type: 'value', name: '单价', scale: true },
+                        { type: 'value', name: '件数', scale: true }
+                    ],
+                    series: [
+                        { name: '单价', type: 'line', data: hist.price, yAxisIndex: 0, smooth: true, itemStyle: {color: '#ff7f50'} },
+                        { name: '估算成交件数', type: 'line', data: hist.est_trades, yAxisIndex: 1, smooth: true, itemStyle: {color: '#00bfff'} }
+                    ]
+                };
+                currentChart.setOption(option);
+            }
+
+            renderTabs();
+            renderTable();
+            window.addEventListener('resize', () => { if(currentChart) currentChart.resize(); });
+        </script>
+    </body>
+    </html>
