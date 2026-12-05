@@ -9,7 +9,7 @@ from curl_cffi import requests as curl_requests
 LEAGUE_NAME = "Forbidden Rites" 
 BASE_URL = "https://poe.ninja/poe2/api/economy"
 
-# 所有分类统一走 exchange 端点，参数名已修正
+# 所有分类统一走 exchange 端点
 CATEGORIES = {
     "通货": {"type": "Currency"},
     "碎片": {"type": "Fragments"},          
@@ -45,7 +45,7 @@ def get_league_id(target_name):
 def get_rates(league_id):
     """获取核心货币的换算汇率（以神圣石为基准 1.0）"""
     url = f"{BASE_URL}/exchange/current/overview?league={league_id}&type=Currency"
-    rates = {"Divine Orb": 1.0, "Chaos Orb": 0.08, "Exalted Orb": 0.002} # 兜底默认值
+    rates = {"Divine Orb": 1.0, "Chaos Orb": 0.08, "Exalted Orb": 0.002}
     try:
         resp = curl_requests.get(url, impersonate="chrome", timeout=30)
         if resp.status_code == 200:
@@ -91,11 +91,11 @@ def process_and_report(data, category_name, timestamp, rates):
     latest_file = f"data/{category_name}_最新.csv"
     history_file = "data/历史数据.csv"
     
-    # 💡 根据你的截图1，重写表头
+    # 💡 修改了表头，表达更直白
     header = [
         "时间", "物品ID", "物品名称", "分类", 
         "价格(神圣石)", "价格(混沌石)", "成交量(标准/神圣石)", 
-        "主要交易货币", "主要货币->神圣石折算", "每小时估算成交件数"
+        "主要交易货币", "1神圣石折算主要货币数", "每小时估算成交件数"
     ]
     
     rows = []
@@ -125,20 +125,20 @@ def process_and_report(data, category_name, timestamp, rates):
             # 1. 换算为混沌石单价
             price_chaos = price_div / chaos_rate if chaos_rate > 0 else 0
             
-            # 2. 判断主要交易货币 (如果价格小于 1 神圣石，且大于 10 混沌石，大概率是混沌石交易。否则是神圣石)
+            # 2. 判断主要交易货币
             primary_currency = "Divine Orb"
             if price_div < 1 and price_chaos > 10:
                 primary_currency = "Chaos Orb"
-            elif price_div < 0.05: # 极其便宜的可能用崇高石
+            elif price_div < 0.05: 
                 primary_currency = "Exalted Orb"
                 
-            # 3. 主要货币 -> 神圣石折算
+            # 3. 主要货币 -> 神圣石 的比例
             if primary_currency == "Divine Orb":
-                conversion_rate = 1.0
+                div_to_primary_rate = 1.0
             elif primary_currency == "Chaos Orb":
-                conversion_rate = chaos_rate
+                div_to_primary_rate = 1.0 / chaos_rate if chaos_rate > 0 else 0
             else:
-                conversion_rate = exalted_rate
+                div_to_primary_rate = 1.0 / exalted_rate if exalted_rate > 0 else 0
                 
             # 4. 计算件数
             est_trades = int(vol_div / price_div)
@@ -146,21 +146,19 @@ def process_and_report(data, category_name, timestamp, rates):
             rows.append([
                 timestamp, item_id, en_name, category_name,
                 round(price_div, 4), round(price_chaos, 2), round(vol_div, 2),
-                primary_currency, round(conversion_rate, 4), est_trades
+                primary_currency, round(div_to_primary_rate, 2), est_trades
             ])
 
     if not rows: return
 
-    # 按成交量降序排序
     rows.sort(key=lambda x: x[9], reverse=True)
     
-    # 写入最新快照
     with open(latest_file, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(header)
         writer.writerows(rows)
         
-    # 写入历史记录 (隐藏掉一些不必要的列，保留核心用于看板)
+    # 历史记录保持原样，供看板读取
     history_header = ["timestamp", "category", "id", "name", "price_div", "volume_div", "est_trades"]
     file_exists = os.path.exists(history_file)
     with open(history_file, "a", newline="", encoding="utf-8-sig") as f:
@@ -173,13 +171,11 @@ def process_and_report(data, category_name, timestamp, rates):
     print(f"  └─> {category_name} 生成成功，共 {len(rows)} 条数据。")
 
 def main():
-    # 💡 获取北京时间
     timestamp = (datetime.utcnow() + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S")
     
     league_id = get_league_id(LEAGUE_NAME)
     print(f"当前 PoE2 赛季 [{league_id}]")
     
-    # 获取最新核心货币汇率
     rates = get_rates(league_id)
     print(f"当前汇率: 1神圣石 = {1/rates['Chaos Orb']:.2f} 混沌石 = {1/rates['Exalted Orb']:.0f} 崇高石")
     
