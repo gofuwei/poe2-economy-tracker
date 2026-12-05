@@ -9,7 +9,10 @@ def build():
         print("暂无历史数据，跳过生成。")
         return
 
-    raw_data = defaultdict(lambda: defaultdict(lambda: {"time": [], "price": [], "est_trades": []}))
+    raw_data = defaultdict(lambda: defaultdict(lambda: {
+        "time": [], "price_div": [], "price_primary": [], "primary_currency": "", "est_trades": []
+    }))
+    
     with open(history_file, "r", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -17,22 +20,27 @@ def build():
             name = row["name"]
             time_str = row["timestamp"]
             
-            # 💡 核心修复：将 row["price"] 改为 row["price_div"]
-            price = float(row["price_div"])
+            price_div = float(row.get("price_div") or row.get("price") or 0)
+            price_primary = float(row.get("price_primary") or price_div) # 兼容老数据
+            primary_currency = row.get("primary_currency") or "Divine Orb"
             est_trades = float(row.get("est_trades", 0))
             
             raw_data[cat][name]["time"].append(time_str)
-            raw_data[cat][name]["price"].append(price)
+            raw_data[cat][name]["price_div"].append(price_div)
+            raw_data[cat][name]["price_primary"].append(price_primary)
+            raw_data[cat][name]["primary_currency"] = primary_currency
             raw_data[cat][name]["est_trades"].append(est_trades)
 
     final_data = {}
     for cat, items in raw_data.items():
         items_list = []
         for name, hist in items.items():
-            if not hist["price"]: continue
+            if not hist["price_div"]: continue
             items_list.append({
                 "name": name,
-                "latest_price": hist["price"][-1],
+                "latest_price_div": hist["price_div"][-1],
+                "latest_price_primary": hist["price_primary"][-1],
+                "primary_currency": hist["primary_currency"],
                 "latest_trades": hist["est_trades"][-1],
                 "history": hist
             })
@@ -48,7 +56,7 @@ def generate_html(final_data):
     <html style="height: 100%; margin: 0; padding: 0;">
     <head>
         <meta charset="utf-8">
-        <title>PoE2 经济看板 (测试版)</title>
+        <title>PoE2 经济看板</title>
         <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
         <style>
             body { font-family: Arial, sans-serif; background-color: #1a1a1a; color: #ddd; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; padding: 15px; margin: 0; overflow: hidden; }
@@ -66,15 +74,15 @@ def generate_html(final_data):
         </style>
     </head>
     <body>
-        <h2>PoE2 经济看板 (暂未汉化)</h2>
+        <h2>PoE2 经济看板 (自动汇率与主要货币计价)</h2>
         <div class="tabs" id="tabs"></div>
         
         <div class="table-wrapper">
             <table>
                 <thead>
                     <tr>
-                        <th>物品名称 (English)</th>
-                        <th onclick="changeSort('latest_price')">单价 (神圣石) <span id="sort-icon-price"></span></th>
+                        <th>物品名称</th>
+                        <th onclick="changeSort('latest_price_div')">单价 (主要货币) <span id="sort-icon-price"></span></th>
                         <th onclick="changeSort('latest_trades')">每小时估算成交件数 <span id="sort-icon-trades"></span></th>
                     </tr>
                 </thead>
@@ -91,6 +99,14 @@ def generate_html(final_data):
             let sortColumn = 'latest_trades';
             let sortAscending = false;
 
+            // 💡 辅助函数：把英文货币名变成短后缀
+            function getCurrencySuffix(currency) {
+                if (currency === "Divine Orb") return '<span style="color:#d4af37;font-size:12px;">D</span>';
+                if (currency === "Exalted Orb") return '<span style="color:#f0e68c;font-size:12px;">E</span>';
+                if (currency === "Chaos Orb") return '<span style="color:#cd7f32;font-size:12px;">C</span>';
+                return currency;
+            }
+
             function changeSort(col) {
                 if (sortColumn === col) { sortAscending = !sortAscending; } 
                 else { sortColumn = col; sortAscending = false; }
@@ -101,7 +117,7 @@ def generate_html(final_data):
                 document.getElementById('sort-icon-price').innerText = '';
                 document.getElementById('sort-icon-trades').innerText = '';
                 let icon = sortAscending ? '▲' : '▼';
-                if (sortColumn === 'latest_price') document.getElementById('sort-icon-price').innerText = icon;
+                if (sortColumn === 'latest_price_div') document.getElementById('sort-icon-price').innerText = icon;
                 if (sortColumn === 'latest_trades') document.getElementById('sort-icon-trades').innerText = icon;
             }
 
@@ -123,6 +139,7 @@ def generate_html(final_data):
                 let catData = [...(dashboardData[currentCategory] || [])];
                 if (catData.length === 0) return;
                 
+                // 排序
                 catData.sort((a, b) => {
                     let valA = a[sortColumn];
                     let valB = b[sortColumn];
@@ -133,9 +150,10 @@ def generate_html(final_data):
 
                 catData.forEach((item, index) => {
                     const tr = document.createElement('tr');
+                    const suffix = getCurrencySuffix(item.primary_currency);
                     tr.innerHTML = `
                         <td>${item.name}</td>
-                        <td>${item.latest_price.toFixed(4)} <span style="color:#d4af37;font-size:12px;">Div</span></td>
+                        <td>${item.latest_price_primary.toFixed(2)} ${suffix}</td>
                         <td>${item.latest_trades.toFixed(0)}</td>
                     `;
                     tr.onclick = () => renderChart(item);
@@ -149,6 +167,9 @@ def generate_html(final_data):
                 if (!currentChart) { currentChart = echarts.init(chartDom); }
                 const hist = item.history;
                 
+                const suffix = getCurrencySuffix(item.primary_currency);
+                const suffixPlain = item.primary_currency === "Divine Orb" ? "D" : (item.primary_currency === "Exalted Orb" ? "E" : "C");
+
                 const option = {
                     title: { text: item.name + ' 历史走势', left: 'center', top: 0, textStyle: {fontSize: 16} },
                     tooltip: { 
@@ -157,7 +178,8 @@ def generate_html(final_data):
                             let res = params[0].name + '<br/>';
                             params.forEach(p => {
                                 if (p.seriesName === '单价') {
-                                    res += `${p.marker} ${p.seriesName}: ${p.value.toFixed(4)} 神圣石<br/>`;
+                                    // 提示框里同时显示 D 和该物品的主要交易货币
+                                    res += `${p.marker} 单价: ${p.value.toFixed(4)} D (约 ${item.latest_price_primary.toFixed(2)} ${suffixPlain})<br/>`;
                                 } else {
                                     res += `${p.marker} ${p.seriesName}: ${p.value.toFixed(0)}<br/>`;
                                 }
@@ -169,11 +191,11 @@ def generate_html(final_data):
                     grid: { top: 70, bottom: 30, left: 50, right: 50 },
                     xAxis: { type: 'category', data: hist.time },
                     yAxis: [
-                        { type: 'value', name: '单价(Div)', scale: true },
+                        { type: 'value', name: '单价(D)', scale: true },
                         { type: 'value', name: '件数', scale: true }
                     ],
                     series: [
-                        { name: '单价', type: 'line', data: hist.price, yAxisIndex: 0, smooth: true, itemStyle: {color: '#ff7f50'} },
+                        { name: '单价', type: 'line', data: hist.price_div, yAxisIndex: 0, smooth: true, itemStyle: {color: '#ff7f50'} },
                         { name: '估算成交件数', type: 'line', data: hist.est_trades, yAxisIndex: 1, smooth: true, itemStyle: {color: '#00bfff'} }
                     ]
                 };
