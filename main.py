@@ -9,25 +9,22 @@ from curl_cffi import requests as curl_requests
 LEAGUE_NAME = "Forbidden Rites" 
 BASE_URL = "https://poe.ninja/poe2/api/economy"
 
-# 区分 exchange 端点和 stash 端点
+# 所有分类统一走 exchange 端点，参数名尽量使用复数（与官网导航栏对应）
 CATEGORIES = {
-    # 通货走 exchange
-    "通货": {"endpoint": "exchange/current/overview", "type": "Currency"},
-    
-    # 其他物品大概率走 stash 端点 (type 名字是根据截图推测的，如果不准它会返回空，但至少地址是对的)
-    "碎片": {"endpoint": "stash/current/item/overview", "type": "Fragment"},
-    "深渊骨骸": {"endpoint": "stash/current/item/overview", "type": "AbyssalBone"},
-    "未切割宝石": {"endpoint": "stash/current/item/overview", "type": "UncutGem"},
-    "血脉辅助宝石": {"endpoint": "stash/current/item/overview", "type": "LineageGem"},
-    "精华": {"endpoint": "stash/current/item/overview", "type": "Essence"},
-    "灵核": {"endpoint": "stash/current/item/overview", "type": "SoulCore"},
-    "雕像": {"endpoint": "stash/current/item/overview", "type": "Idol"},
-    "符文": {"endpoint": "stash/current/item/overview", "type": "Rune"},
-    "预兆": {"endpoint": "stash/current/item/overview", "type": "Omen"},
-    "先祖秘藏": {"endpoint": "stash/current/item/overview", "type": "Expedition"},
-    "液化情感": {"endpoint": "stash/current/item/overview", "type": "LiquidEmotion"},
-    "催化剂": {"endpoint": "stash/current/item/overview", "type": "Catalyst"},
-    "维金": {"endpoint": "stash/current/item/overview", "type": "Verisium"}
+    "通货": {"type": "Currency"},
+    "碎片": {"type": "Fragments"},          # 加 s
+    "深渊骨骸": {"type": "AbyssalBones"},   # 加 s
+    "未切割宝石": {"type": "UncutGems"},    # 加 s
+    "血脉辅助宝石": {"type": "LineageGems"}, # 加 s
+    "精华": {"type": "Essences"},           # 加 s
+    "灵核": {"type": "SoulCores"},          # 加 s
+    "雕像": {"type": "Idols"},              # 加 s
+    "符文": {"type": "Runes"},              # 加 s
+    "预兆": {"type": "Omens"},              # 加 s
+    "先祖秘藏": {"type": "Expedition"},     # 这个词通常不加 s
+    "液化情感": {"type": "LiquidEmotions"}, # 加 s
+    "催化剂": {"type": "Catalysts"},        # 加 s
+    "维金": {"type": "Verisium"}            # 专有名词不加 s
 }
 
 def get_league_id(target_name):
@@ -45,11 +42,12 @@ def get_league_id(target_name):
             time.sleep(3)
     return target_name
 
-def fetch_category(league_id, cat_info):
-    url = f"{BASE_URL}/{cat_info['endpoint']}?league={league_id}&type={cat_info['type']}"
+def fetch_category(league_id, type_name):
+    # 统一使用 exchange 端点
+    url = f"{BASE_URL}/exchange/current/overview?league={league_id}&type={type_name}"
     print(f"请求地址: {url}")
     
-    max_retries = 3 # 重试次数改小一点，避免网络抽风时卡太久
+    max_retries = 3
     for attempt in range(max_retries):
         try:
             time.sleep(1.5)
@@ -60,8 +58,7 @@ def fetch_category(league_id, cat_info):
                     print(f"  └─> 抓取成功！")
                     return data
                 else:
-                    # 打印返回的前200个字符，方便排查是不是 JSON 结构变了
-                    print(f"  └─> 返回 200 但数据为空，响应内容片段: {resp.text[:200]}")
+                    print(f"  └─> 返回 200 但数据为空，跳过。")
                     return None
             else:
                 print(f"  └─> 第 {attempt+1}/{max_retries} 次尝试：状态码 {resp.status_code}，重试中...")
@@ -72,7 +69,7 @@ def fetch_category(league_id, cat_info):
         print(f"  └─> 等待 {wait_time} 秒后重试...")
         time.sleep(wait_time)
         
-    print(f"  └─> 严重警告：{cat_info['type']} 抓取失败，跳过该分类！")
+    print(f"  └─> 严重警告：{type_name} 抓取失败，跳过该分类！")
     return None
 
 def process_and_report(data, category_name, timestamp):
@@ -89,7 +86,6 @@ def process_and_report(data, category_name, timestamp):
     if not lines:
         return
 
-    # 获取核心物品名称映射
     id_to_name = {}
     if "core" in data:
         id_to_name = {item["id"]: item["name"] for item in data["core"].get("items", [])}
@@ -101,7 +97,6 @@ def process_and_report(data, category_name, timestamp):
         if not en_name: 
             continue
             
-        # PoE2 的物价可能在 primaryValue 或者 chaosValue
         price = line.get("primaryValue", 0) or line.get("chaosValue") or 0
         volume = line.get("volumePrimaryValue", 0) or line.get("count") or line.get("volume") or 0
         
@@ -111,14 +106,12 @@ def process_and_report(data, category_name, timestamp):
 
     if not rows: return
 
-    # 1. 最新快照 (覆盖)
     rows.sort(key=lambda x: x[4], reverse=True)
     with open(latest_file, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(header)
         writer.writerows(rows)
         
-    # 2. 历史记录 (追加)
     file_exists = os.path.exists(history_file)
     with open(history_file, "a", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
@@ -139,7 +132,7 @@ def main():
     
     for cat_name, cat_info in CATEGORIES.items():
         print(f"正在抓取: {cat_name}...")
-        data = fetch_category(league_id, cat_info)
+        data = fetch_category(league_id, cat_info["type"])
         if data:
             has_data = True
             process_and_report(data, cat_name, timestamp)
