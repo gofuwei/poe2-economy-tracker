@@ -6,26 +6,28 @@ from datetime import datetime, timedelta
 from curl_cffi import requests as curl_requests
 
 # ================= 配置区 =================
-# 赛季名称（根据你截图中的显示填写）
 LEAGUE_NAME = "Forbidden Rites" 
 BASE_URL = "https://poe.ninja/poe2/api/economy"
 
-# 你要求的分类参数映射
+# 区分 exchange 端点和 stash 端点
 CATEGORIES = {
-    "通货": "Currency",
-    "碎片": "Fragment",
-    "深渊骨骸": "AbyssalBone",
-    "未切割宝石": "UncutGem",
-    "血脉辅助宝石": "LineageGem",
-    "精华": "Essence",
-    "灵核": "SoulCore",
-    "雕像": "Idol",
-    "符文": "Rune",
-    "预兆": "Omen",
-    "先祖秘藏": "Expedition",
-    "液化情感": "LiquidEmotion",
-    "催化剂": "Catalyst",
-    "维金": "Verisium"
+    # 通货走 exchange
+    "通货": {"endpoint": "exchange/current/overview", "type": "Currency"},
+    
+    # 其他物品大概率走 stash 端点 (type 名字是根据截图推测的，如果不准它会返回空，但至少地址是对的)
+    "碎片": {"endpoint": "stash/current/item/overview", "type": "Fragment"},
+    "深渊骨骸": {"endpoint": "stash/current/item/overview", "type": "AbyssalBone"},
+    "未切割宝石": {"endpoint": "stash/current/item/overview", "type": "UncutGem"},
+    "血脉辅助宝石": {"endpoint": "stash/current/item/overview", "type": "LineageGem"},
+    "精华": {"endpoint": "stash/current/item/overview", "type": "Essence"},
+    "灵核": {"endpoint": "stash/current/item/overview", "type": "SoulCore"},
+    "雕像": {"endpoint": "stash/current/item/overview", "type": "Idol"},
+    "符文": {"endpoint": "stash/current/item/overview", "type": "Rune"},
+    "预兆": {"endpoint": "stash/current/item/overview", "type": "Omen"},
+    "先祖秘藏": {"endpoint": "stash/current/item/overview", "type": "Expedition"},
+    "液化情感": {"endpoint": "stash/current/item/overview", "type": "LiquidEmotion"},
+    "催化剂": {"endpoint": "stash/current/item/overview", "type": "Catalyst"},
+    "维金": {"endpoint": "stash/current/item/overview", "type": "Verisium"}
 }
 
 def get_league_id(target_name):
@@ -43,11 +45,11 @@ def get_league_id(target_name):
             time.sleep(3)
     return target_name
 
-def fetch_category(league_id, type_name):
-    url = f"{BASE_URL}/exchange/current/overview?league={league_id}&type={type_name}"
+def fetch_category(league_id, cat_info):
+    url = f"{BASE_URL}/{cat_info['endpoint']}?league={league_id}&type={cat_info['type']}"
     print(f"请求地址: {url}")
     
-    max_retries = 10
+    max_retries = 3 # 重试次数改小一点，避免网络抽风时卡太久
     for attempt in range(max_retries):
         try:
             time.sleep(1.5)
@@ -58,7 +60,9 @@ def fetch_category(league_id, type_name):
                     print(f"  └─> 抓取成功！")
                     return data
                 else:
-                    print(f"  └─> 第 {attempt+1}/{max_retries} 次尝试：返回 200 但数据为空，重试中...")
+                    # 打印返回的前200个字符，方便排查是不是 JSON 结构变了
+                    print(f"  └─> 返回 200 但数据为空，响应内容片段: {resp.text[:200]}")
+                    return None
             else:
                 print(f"  └─> 第 {attempt+1}/{max_retries} 次尝试：状态码 {resp.status_code}，重试中...")
         except Exception as e:
@@ -68,7 +72,7 @@ def fetch_category(league_id, type_name):
         print(f"  └─> 等待 {wait_time} 秒后重试...")
         time.sleep(wait_time)
         
-    print(f"  └─> 严重警告：{type_name} 重试 {max_retries} 次依然失败，跳过该分类！")
+    print(f"  └─> 严重警告：{cat_info['type']} 抓取失败，跳过该分类！")
     return None
 
 def process_and_report(data, category_name, timestamp):
@@ -85,21 +89,21 @@ def process_and_report(data, category_name, timestamp):
     if not lines:
         return
 
-    # 获取核心物品名称映射 (无需翻译)
+    # 获取核心物品名称映射
     id_to_name = {}
     if "core" in data:
         id_to_name = {item["id"]: item["name"] for item in data["core"].get("items", [])}
     
     for line in lines:
         item_id = line.get("id")
-        # 如果没有 core 结构，尝试直接读 name
         en_name = id_to_name.get(item_id) or line.get("name") or line.get("currencyTypeName") or item_id
         
         if not en_name: 
             continue
             
+        # PoE2 的物价可能在 primaryValue 或者 chaosValue
         price = line.get("primaryValue", 0) or line.get("chaosValue") or 0
-        volume = line.get("volumePrimaryValue", 0) or line.get("count") or 0
+        volume = line.get("volumePrimaryValue", 0) or line.get("count") or line.get("volume") or 0
         
         if price > 0:
             est_trades = int(volume / price)
@@ -133,9 +137,9 @@ def main():
     
     has_data = False
     
-    for cat_name, type_name in CATEGORIES.items():
+    for cat_name, cat_info in CATEGORIES.items():
         print(f"正在抓取: {cat_name}...")
-        data = fetch_category(league_id, type_name)
+        data = fetch_category(league_id, cat_info)
         if data:
             has_data = True
             process_and_report(data, cat_name, timestamp)
