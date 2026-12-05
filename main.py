@@ -9,6 +9,7 @@ from curl_cffi import requests as curl_requests
 LEAGUE_NAME = "Forbidden Rites" 
 BASE_URL = "https://poe.ninja/poe2/api/economy"
 
+# 所有分类统一走 exchange 端点
 CATEGORIES = {
     "通货": {"type": "Currency"},
     "碎片": {"type": "Fragments"},          
@@ -24,6 +25,64 @@ CATEGORIES = {
     "液化情感": {"type": "Delirium"},       
     "催化剂": {"type": "Breach"},           
     "维金": {"type": "Verisium"}            
+}
+
+# 📖 PoE2 物品翻译字典 (完全基于你提供的 API 名称)
+NAME_MAPPING = {
+    # 基础/完整英文名称
+    "Exalted Orb": "崇高石",
+    "Chaos Orb": "混沌石",
+    "Divine Orb": "神圣石",
+    
+    # API 返回的简写或连字符名称
+    "vaal": "瓦尔宝珠",
+    "scrap": "护甲片",
+    "alch": "点金石",
+    "greater-chaos-orb": "高级混沌石",
+    "annul": "剥离石",
+    "aug": "增幅石",
+    "gcp": "宝石匠的棱镜",
+    "wisdom": "知识卷轴",
+    "greater-exalted-orb": "高级崇高法球",
+    "etcher": "奥术师的铭刻",
+    "transmute": "蜕变石",
+    "perfect-orb-of-augmentation": "完美增幅石",
+    "greater-orb-of-transmutation": "高级蜕变石",
+    "regal": "富豪石",
+    "greater-orb-of-augmentation": "高级增幅石",
+    "whetstone": "磨刀石",
+    "chance": "机会石",
+    "perfect-jewellers-orb": "完美工匠石",
+    "perfect-orb-of-transmutation": "完美蜕变石",
+    "perfect-exalted-orb": "完美崇高法球",
+    "artificers": "巧匠石",
+    "perfect-chaos-orb": "完美混沌石",
+    "fracturing-orb": "破溃宝珠",
+    "perfect-regal-orb": "完美富豪法球",
+    "vaal-armourers-infuser": "瓦尔护甲师注能装置",
+    "bauble": "玻璃弹珠",
+    "greater-regal-orb": "高级富豪法球",
+    "architects-orb": "建筑师宝珠",
+    "greater-jewellers-orb": "高等工匠石",
+    "cryptic-key": "神秘的钥匙",
+    "vaal-blacksmiths-infuser": "瓦尔铁匠注能装置",
+    "vaal-cultivation-orb": "瓦尔培育宝珠",
+    "crystallised-corruption": "结晶腐化",
+    "vaal-catalysing-infuser": "瓦尔催化注能装置",
+    "core-destabiliser": "核心失稳装置",
+    "vaal-arcanists-infuser": "瓦尔秘术师注能装置",
+    "ancient-infuser": "远古注能装置",
+    "lesser-jewellers-orb": "低等工匠石",
+    "orb-of-extraction": "萃取石",
+    "hinekoras-lock": "辛格拉的发辫",
+    "vaal-siphoner": "瓦尔虹吸者",
+    "mirror": "卡兰德的魔镜",
+    "yaomacs-orb-of-sacrifice": "约马克之献祭宝珠",
+    "kopecs-orb-of-sacrifice": "科佩克之献祭宝珠",
+    "yuguls-orb-of-sacrifice": "尤格尔之献祭宝珠",
+    "chance-shard": "机会石碎片",
+    "artificers-shard": "巧匠石碎片",
+    "kamasas-orb-of-sacrifice": "卡马萨之献祭宝珠",
 }
 
 def get_league_id(target_name):
@@ -108,8 +167,12 @@ def process_and_report(data, category_name, timestamp, rates):
     
     for line in lines:
         item_id = line.get("id")
-        en_name = id_to_name.get(item_id) or line.get("name") or line.get("currencyTypeName") or item_id
-        if not en_name: continue
+        # 💡 核心逻辑：获取原始名称并翻译
+        raw_name = id_to_name.get(item_id) or line.get("name") or line.get("currencyTypeName") or item_id
+        if not raw_name: continue
+            
+        # 翻译（如果没有匹配到，就保留原名）
+        en_name = NAME_MAPPING.get(raw_name, raw_name)
             
         price_div = line.get("primaryValue", 0) or line.get("chaosValue") or 0
         vol_div = line.get("volumePrimaryValue", 0) or line.get("count") or line.get("volume") or 0
@@ -152,7 +215,7 @@ def process_and_report(data, category_name, timestamp, rates):
         writer.writerow(header)
         writer.writerows(rows)
         
-    # 写入历史记录 (追加了 primary_currency 和 price_primary)
+    # 写入历史记录
     history_header = ["timestamp", "category", "id", "name", "price_div", "price_primary", "primary_currency", "volume_div", "est_trades"]
     file_exists = os.path.exists(history_file)
     with open(history_file, "a", newline="", encoding="utf-8-sig") as f:
