@@ -9,22 +9,22 @@ from curl_cffi import requests as curl_requests
 LEAGUE_NAME = "Forbidden Rites" 
 BASE_URL = "https://poe.ninja/poe2/api/economy"
 
-# 所有分类统一走 exchange 端点，参数名尽量使用复数（与官网导航栏对应）
+# 已全部替换为你抓包得到的真实参数！
 CATEGORIES = {
     "通货": {"type": "Currency"},
-    "碎片": {"type": "Fragments"},          # 加 s
-    "深渊骨骸": {"type": "AbyssalBones"},   # 加 s
-    "未切割宝石": {"type": "UncutGems"},    # 加 s
-    "血脉辅助宝石": {"type": "LineageGems"}, # 加 s
-    "精华": {"type": "Essences"},           # 加 s
-    "灵核": {"type": "SoulCores"},          # 加 s
-    "雕像": {"type": "Idols"},              # 加 s
-    "符文": {"type": "Runes"},              # 加 s
-    "预兆": {"type": "Omens"},              # 加 s
-    "先祖秘藏": {"type": "Expedition"},     # 这个词通常不加 s
-    "液化情感": {"type": "LiquidEmotions"}, # 加 s
-    "催化剂": {"type": "Catalysts"},        # 加 s
-    "维金": {"type": "Verisium"}            # 专有名词不加 s
+    "碎片": {"type": "Fragments"},          
+    "深渊骨骸": {"type": "Abyss"},          # 已修正
+    "未切割宝石": {"type": "UncutGems"},    
+    "血脉辅助宝石": {"type": "LineageSupportGems"}, # 已修正
+    "精华": {"type": "Essences"},           
+    "灵核": {"type": "SoulCores"},          
+    "雕像": {"type": "Idols"},              
+    "符文": {"type": "Runes"},              
+    "预兆": {"type": "Ritual"},             # 已修正
+    "先祖秘藏": {"type": "Expedition"},     
+    "液化情感": {"type": "Delirium"},       # 已修正
+    "催化剂": {"type": "Breach"},           # 已修正
+    "维金": {"type": "Verisium"}            
 }
 
 def get_league_id(target_name):
