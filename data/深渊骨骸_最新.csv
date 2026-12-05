@@ -1,16 +1,16 @@
-﻿时间,物品名称(英文),单价(原值),标准交易量,每小时估算成交件数
-2026-12-05 23:05:45,ancient-collarbone,6.66,1651,247
-2026-12-05 23:05:45,preserved-cranium,16.04,1944,121
-2026-12-05 23:05:45,ancient-jawbone,9.87,1108,112
-2026-12-05 23:05:45,preserved-jawbone,0.0396,4.17,105
-2026-12-05 23:05:45,ancient-rib,2.98,279.5,93
-2026-12-05 23:05:45,preserved-collarbone,0.0246,1.93,78
-2026-12-05 23:05:45,preserved-rib,0.0415,2.5,60
-2026-12-05 23:05:45,altered-collarbone,7.86,76.0,9
-2026-12-05 23:05:45,gnawed-jawbone,0.0231,0.1232,5
-2026-12-05 23:05:45,tecrods-gaze,5.18,24.17,4
-2026-12-05 23:05:45,gnawed-rib,0.4444,2.0,4
-2026-12-05 23:05:45,amanamus-gaze,2.33,4.67,2
-2026-12-05 23:05:45,gnawed-collarbone,0.0021,0.004292,2
-2026-12-05 23:05:45,kurgals-gaze,21.27,39.0,1
-2026-12-05 23:05:45,ulamans-gaze,2.14,2.5,1
+﻿时间,物品ID,物品名称,分类,价格(神圣石),价格(混沌石),成交量(标准/神圣石),主要交易货币,主要货币->神圣石折算,每小时估算成交件数
+2026-12-05 23:48:40,ancient-collarbone,ancient-collarbone,深渊骨骸,6.65,80.92,1650,Divine Orb,1.0,248
+2026-12-05 23:48:40,preserved-collarbone,preserved-collarbone,深渊骨骸,0.0241,0.29,3.9,Exalted Orb,0.0026,161
+2026-12-05 23:48:40,ancient-jawbone,ancient-jawbone,深渊骨骸,9.92,120.71,1220,Divine Orb,1.0,122
+2026-12-05 23:48:40,preserved-jawbone,preserved-jawbone,深渊骨骸,0.0395,0.48,4.33,Exalted Orb,0.0026,109
+2026-12-05 23:48:40,preserved-cranium,preserved-cranium,深渊骨骸,15.77,191.9,1588,Divine Orb,1.0,100
+2026-12-05 23:48:40,ancient-rib,ancient-rib,深渊骨骸,2.92,35.53,283.2,Divine Orb,1.0,96
+2026-12-05 23:48:40,preserved-rib,preserved-rib,深渊骨骸,0.0203,0.25,1.23,Exalted Orb,0.0026,60
+2026-12-05 23:48:40,altered-collarbone,altered-collarbone,深渊骨骸,7.68,93.45,76.83,Divine Orb,1.0,10
+2026-12-05 23:48:40,tecrods-gaze,tecrods-gaze,深渊骨骸,4.92,59.87,30.33,Divine Orb,1.0,6
+2026-12-05 23:48:40,gnawed-jawbone,gnawed-jawbone,深渊骨骸,0.0172,0.21,0.1,Exalted Orb,0.0026,5
+2026-12-05 23:48:40,gnawed-rib,gnawed-rib,深渊骨骸,0.0108,0.13,0.04,Exalted Orb,0.0026,3
+2026-12-05 23:48:40,amanamus-gaze,amanamus-gaze,深渊骨骸,2.33,28.35,4.67,Divine Orb,1.0,2
+2026-12-05 23:48:40,kurgals-gaze,kurgals-gaze,深渊骨骸,20.23,246.17,43.83,Divine Orb,1.0,2
+2026-12-05 23:48:40,gnawed-collarbone,gnawed-collarbone,深渊骨骸,0.002,0.02,0.0,Exalted Orb,0.0026,1
+2026-12-05 23:48:40,ulamans-gaze,ulamans-gaze,深渊骨骸,2,24.34,2,Divine Orb,1.0,1

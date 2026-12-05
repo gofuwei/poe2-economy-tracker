@@ -1,122 +1,121 @@
-﻿时间,物品名称(英文),单价(原值),标准交易量,每小时估算成交件数
-2026-12-05 23:05:45,masterwork-rune,2.47,243.7,98
-2026-12-05 23:05:45,greater-iron-rune,0.0237,1.87,78
-2026-12-05 23:05:45,hedgewitch-assandras-rune-of-wisdom,0.4478,15.0,33
-2026-12-05 23:05:45,astrids-creativity,9.38,136.0,14
-2026-12-05 23:05:45,greater-desert-rune,0.0229,0.2442,10
-2026-12-05 23:05:45,greater-glacial-rune,0.0364,0.3333,9
-2026-12-05 23:05:45,greater-storm-rune,0.0642,0.5137,8
-2026-12-05 23:05:45,cadigans-epiphany,6.38,47.83,7
-2026-12-05 23:05:45,greater-robust-rune,0.0357,0.2794,7
-2026-12-05 23:05:45,perfect-iron-rune,7.98,63.83,7
-2026-12-05 23:05:45,greater-inspiration-rune,0.0021,0.01287,6
-2026-12-05 23:05:45,greater-ward-rune,1.1,7.67,6
-2026-12-05 23:05:45,lesser-iron-rune,0.3702,2.47,6
-2026-12-05 23:05:45,kolrs-hunt,2.5,12.5,5
-2026-12-05 23:05:45,greater-mind-rune,0.0337,0.2021,5
-2026-12-05 23:05:45,farruls-rune-of-the-chase,0.3846,1.67,4
-2026-12-05 23:05:45,fenumus-rune-of-spinning,0.44,1.83,4
-2026-12-05 23:05:45,greater-adept-rune,0.1111,0.5,4
-2026-12-05 23:05:45,rune-of-foundations,1.17,5.07,4
-2026-12-05 23:05:45,thruds-might,1.2,5.0,4
-2026-12-05 23:05:45,warding-rune-of-reinforcement,1.08,4.67,4
-2026-12-05 23:05:45,glacial-rune,0.2245,0.9356,4
-2026-12-05 23:05:45,perfect-storm-rune,9.26,41.67,4
-2026-12-05 23:05:45,countess-seskes-rune-of-archery,1,3.33,3
-2026-12-05 23:05:45,farruls-rune-of-the-hunt,0.5652,2.17,3
-2026-12-05 23:05:45,greater-vision-rune,0.0203,0.0678,3
-2026-12-05 23:05:45,lesser-desert-rune,0.0995,0.3317,3
-2026-12-05 23:05:45,rune-of-the-blossom,2.55,9.33,3
-2026-12-05 23:05:45,saqawals-rune-of-the-sky,1.3,5.0,3
-2026-12-05 23:05:45,the-greatwolfs-rune-of-willpower,1.3,4.33,3
-2026-12-05 23:05:45,uhtreds-sidereus,1.3,5.0,3
-2026-12-05 23:05:45,perfect-mind-rune,7.33,22.0,3
-2026-12-05 23:05:45,perfect-desert-rune,8.95,32.83,3
-2026-12-05 23:05:45,aldurs-legacy,860.6,1865,2
-2026-12-05 23:05:45,craiceanns-rune-of-recovery,0.2857,0.6667,2
-2026-12-05 23:05:45,craiceanns-rune-of-warding,0.5907,1.77,2
-2026-12-05 23:05:45,perfect-body-rune,8,16,2
-2026-12-05 23:05:45,serles-triumph,14.57,34.0,2
-2026-12-05 23:05:45,greater-rune-of-leadership,9.29,21.67,2
-2026-12-05 23:05:45,perfect-glacial-rune,8,17.33,2
-2026-12-05 23:05:45,storm-rune,1.14,2.67,2
-2026-12-05 23:05:45,greater-rebirth-rune,0.0088,0.02489,2
-2026-12-05 23:05:45,greater-rune-of-tithing,4.15,9.0,2
-2026-12-05 23:05:45,lesser-body-rune,0.0407,0.08136,2
-2026-12-05 23:05:45,lesser-glacial-rune,0.2257,0.6395,2
-2026-12-05 23:05:45,lesser-storm-rune,0.75,1.5,2
-2026-12-05 23:05:45,the-greatwolfs-rune-of-claws,0.7333,1.83,2
-2026-12-05 23:05:45,body-rune,0.7973,1.33,1
-2026-12-05 23:05:45,courtesan-mannans-rune-of-cruelty,0.5714,0.6667,1
-2026-12-05 23:05:45,greater-resolve-rune,0.0496,0.09098,1
-2026-12-05 23:05:45,iron-rune,0.1756,0.3219,1
-2026-12-05 23:05:45,lesser-resolve-rune,0.6044,0.7051,1
-2026-12-05 23:05:45,medveds-tending,0.6667,1.0,1
-2026-12-05 23:05:45,thane-grannells-rune-of-mastery,0.625,0.8333,1
-2026-12-05 23:05:45,voranas-carnage,0.6915,0.6915,1
-2026-12-05 23:05:45,warding-rune-of-heart,1.12,1.5,1
-2026-12-05 23:05:45,desert-rune,0.5,0.5,1
-2026-12-05 23:05:45,fenumus-rune-of-agony,2.11,3.17,1
-2026-12-05 23:05:45,perfect-inspiration-rune,10,15.0,1
-2026-12-05 23:05:45,greater-body-rune,0.2154,0.3948,1
-2026-12-05 23:05:45,greater-charging-rune,1.12,1.5,1
-2026-12-05 23:05:45,katlas-gloom,1.7,2.83,1
-2026-12-05 23:05:45,lesser-robust-rune,0.8333,0.8333,1
-2026-12-05 23:05:45,perfect-resolve-rune,9,10.5,1
-2026-12-05 23:05:45,rune-of-accumulation,0.3333,0.3333,1
-2026-12-05 23:05:45,rune-of-renown,0.5714,0.6667,1
-2026-12-05 23:05:45,rune-of-the-prism,0.7143,0.8333,1
-2026-12-05 23:05:45,ward-rune,0.0232,0.02317,1
-2026-12-05 23:05:45,adept-rune,0.0901,0.04506,0
-2026-12-05 23:05:45,ancient-rune-of-animosity,0.0814,0.01356,0
-2026-12-05 23:05:45,ancient-rune-of-control,0.0026,0.0004292,0
-2026-12-05 23:05:45,ancient-rune-of-detonation,0.0026,0.0004292,0
-2026-12-05 23:05:45,ancient-rune-of-dueling,0.3333,0.1667,0
-2026-12-05 23:05:45,ancient-rune-of-splinters,0.0711,0.05922,0
-2026-12-05 23:05:45,ancient-rune-of-the-horde,1,0.1667,0
-2026-12-05 23:05:45,betrayal-of-aldur,0.4882,0.3254,0
-2026-12-05 23:05:45,breath-of-aldur,0.618,0.206,0
-2026-12-05 23:05:45,ancient-rune-of-decay,0.1627,0.02712,0
-2026-12-05 23:05:45,ancient-rune-of-discovery,0.1627,0.02712,0
-2026-12-05 23:05:45,ancient-rune-of-prowess,0.1627,0.02712,0
-2026-12-05 23:05:45,ancient-rune-of-witchcraft,0.122,0.04068,0
-2026-12-05 23:05:45,fenumus-rune-of-draining,0.1064,0.05322,0
-2026-12-05 23:05:45,rune-of-acrobatics,1.1,0.7322,0
-2026-12-05 23:05:45,saqawals-rune-of-erosion,0.1627,0.08136,0
-2026-12-05 23:05:45,thane-girts-rune-of-wildness,0.5,0.3333,0
-2026-12-05 23:05:45,warding-rune-of-hollowing,0.2237,0.1492,0
-2026-12-05 23:05:45,warding-rune-of-stability,0.2441,0.04068,0
-2026-12-05 23:05:45,ancient-rune-of-shattering,1,0.1667,0
-2026-12-05 23:05:45,ancient-rune-of-the-titan,1,0.3333,0
-2026-12-05 23:05:45,emergent-possibility,49,32.67,0
-2026-12-05 23:05:45,perfect-vision-rune,10,3.33,0
-2026-12-05 23:05:45,resolve-rune,0.5,0.3333,0
-2026-12-05 23:05:45,robust-rune,1,0.1667,0
-2026-12-05 23:05:45,rune-of-consistency,0.5,0.3333,0
-2026-12-05 23:05:45,thane-lelds-rune-of-spring,0.5,0.1667,0
-2026-12-05 23:05:45,warding-rune-of-equinox,0.8,0.6667,0
-2026-12-05 23:05:45,emergent-instinct,12,2.0,0
-2026-12-05 23:05:45,emergent-vigour,33.25,22.17,0
-2026-12-05 23:05:45,lesser-ward-rune,0.2575,0.04292,0
-2026-12-05 23:05:45,farruls-rune-of-grace,0.1324,0.1103,0
-2026-12-05 23:05:45,greater-rune-of-alacrity,13.4,11.17,0
-2026-12-05 23:05:45,greater-stone-rune,0.0013,0.0004292,0
-2026-12-05 23:05:45,ire-of-aldur,0.5,0.3333,0
-2026-12-05 23:05:45,lady-hestras-rune-of-winter,0.0814,0.01356,0
-2026-12-05 23:05:45,lesser-adept-rune,0.0129,0.004292,0
-2026-12-05 23:05:45,mind-rune,0.0814,0.01356,0
-2026-12-05 23:05:45,passion-of-aldur,0.0407,0.02712,0
-2026-12-05 23:05:45,perfect-adept-rune,11.5,3.83,0
-2026-12-05 23:05:45,perfect-robust-rune,10,6.67,0
-2026-12-05 23:05:45,perfect-ward-rune,10,8.33,0
-2026-12-05 23:05:45,rune-of-culmination,1,0.1667,0
-2026-12-05 23:05:45,rune-of-reach,0.6437,0.1073,0
-2026-12-05 23:05:45,rune-of-the-hunt,1,0.8333,0
-2026-12-05 23:05:45,saqawals-rune-of-memory,1,0.6667,0
-2026-12-05 23:05:45,thane-myrks-rune-of-summer,0.0407,0.01356,0
-2026-12-05 23:05:45,warding-rune-of-annihilation,0.2983,0.1492,0
-2026-12-05 23:05:45,warding-rune-of-bodyguards,0.2034,0.0678,0
-2026-12-05 23:05:45,warding-rune-of-disintegration,0.5,0.3333,0
-2026-12-05 23:05:45,warding-rune-of-nourishment,0.4,0.3333,0
-2026-12-05 23:05:45,warding-rune-of-protection,0.103,0.03433,0
-2026-12-05 23:05:45,warding-rune-of-salvaging,0.103,0.01717,0
+﻿时间,物品ID,物品名称,分类,价格(神圣石),价格(混沌石),成交量(标准/神圣石),主要交易货币,主要货币->神圣石折算,每小时估算成交件数
+2026-12-05 23:48:40,masterwork-rune,masterwork-rune,符文,2.45,29.81,254.8,Divine Orb,1.0,104
+2026-12-05 23:48:40,greater-iron-rune,greater-iron-rune,符文,0.0233,0.28,1.95,Exalted Orb,0.0026,83
+2026-12-05 23:48:40,hedgewitch-assandras-rune-of-wisdom,hedgewitch-assandras-rune-of-wisdom,符文,0.4925,5.99,16.33,Divine Orb,1.0,33
+2026-12-05 23:48:40,astrids-creativity,astrids-creativity,符文,8.92,108.54,157.7,Divine Orb,1.0,17
+2026-12-05 23:48:40,greater-desert-rune,greater-desert-rune,符文,0.0222,0.27,0.24,Exalted Orb,0.0026,10
+2026-12-05 23:48:40,greater-robust-rune,greater-robust-rune,符文,0.0235,0.29,0.22,Exalted Orb,0.0026,9
+2026-12-05 23:48:40,greater-glacial-rune,greater-glacial-rune,符文,0.0274,0.33,0.27,Exalted Orb,0.0026,9
+2026-12-05 23:48:40,greater-ward-rune,greater-ward-rune,符文,1.25,15.21,12.33,Divine Orb,1.0,9
+2026-12-05 23:48:40,perfect-iron-rune,perfect-iron-rune,符文,8.44,102.7,77.33,Divine Orb,1.0,9
+2026-12-05 23:48:40,greater-storm-rune,greater-storm-rune,符文,0.0622,0.76,0.5,Divine Orb,1.0,8
+2026-12-05 23:48:40,saqawals-rune-of-the-sky,saqawals-rune-of-the-sky,符文,0.5199,6.33,3.99,Divine Orb,1.0,7
+2026-12-05 23:48:40,greater-mind-rune,greater-mind-rune,符文,0.0273,0.33,0.21,Exalted Orb,0.0026,7
+2026-12-05 23:48:40,cadigans-epiphany,cadigans-epiphany,符文,6.22,75.69,42.5,Divine Orb,1.0,6
+2026-12-05 23:48:40,farruls-rune-of-the-chase,farruls-rune-of-the-chase,符文,0.2902,3.53,1.55,Divine Orb,1.0,5
+2026-12-05 23:48:40,greater-inspiration-rune,greater-inspiration-rune,符文,0.002,0.02,0.01,Exalted Orb,0.0026,5
+2026-12-05 23:48:40,lesser-iron-rune,lesser-iron-rune,符文,0.1274,1.55,0.7,Divine Orb,1.0,5
+2026-12-05 23:48:40,farruls-rune-of-the-hunt,farruls-rune-of-the-hunt,符文,0.6154,7.49,2.67,Divine Orb,1.0,4
+2026-12-05 23:48:40,greater-adept-rune,greater-adept-rune,符文,0.1111,1.35,0.5,Divine Orb,1.0,4
+2026-12-05 23:48:40,greater-vision-rune,greater-vision-rune,符文,0.0274,0.33,0.12,Exalted Orb,0.0026,4
+2026-12-05 23:48:40,kolrs-hunt,kolrs-hunt,符文,2.59,31.52,12.5,Divine Orb,1.0,4
+2026-12-05 23:48:40,warding-rune-of-reinforcement,warding-rune-of-reinforcement,符文,0.3514,4.28,1.7,Divine Orb,1.0,4
+2026-12-05 23:48:40,countess-seskes-rune-of-archery,countess-seskes-rune-of-archery,符文,1,12.17,3.33,Divine Orb,1.0,3
+2026-12-05 23:48:40,craiceanns-rune-of-warding,craiceanns-rune-of-warding,符文,0.6044,7.35,2.12,Divine Orb,1.0,3
+2026-12-05 23:48:40,fenumus-rune-of-spinning,fenumus-rune-of-spinning,符文,0.4545,5.53,1.67,Divine Orb,1.0,3
+2026-12-05 23:48:40,rune-of-foundations,rune-of-foundations,符文,1.03,12.53,4.11,Divine Orb,1.0,3
+2026-12-05 23:48:40,rune-of-the-blossom,rune-of-the-blossom,符文,2.5,30.42,9.17,Divine Orb,1.0,3
+2026-12-05 23:48:40,the-greatwolfs-rune-of-willpower,the-greatwolfs-rune-of-willpower,符文,1.38,16.79,4.83,Divine Orb,1.0,3
+2026-12-05 23:48:40,thruds-might,thruds-might,符文,1.32,16.06,4.17,Divine Orb,1.0,3
+2026-12-05 23:48:40,uhtreds-sidereus,uhtreds-sidereus,符文,1.35,16.43,4.5,Divine Orb,1.0,3
+2026-12-05 23:48:40,perfect-mind-rune,perfect-mind-rune,符文,7.36,89.56,27.0,Divine Orb,1.0,3
+2026-12-05 23:48:40,perfect-desert-rune,perfect-desert-rune,符文,8.95,108.91,28.33,Divine Orb,1.0,3
+2026-12-05 23:48:40,perfect-storm-rune,perfect-storm-rune,符文,9.48,115.36,36.33,Divine Orb,1.0,3
+2026-12-05 23:48:40,aldurs-legacy,aldurs-legacy,符文,864.8,10523.24,2306,Divine Orb,1.0,2
+2026-12-05 23:48:40,greater-rune-of-leadership,greater-rune-of-leadership,符文,10.36,126.06,24.17,Divine Orb,1.0,2
+2026-12-05 23:48:40,medveds-tending,medveds-tending,符文,0.75,9.13,1.5,Divine Orb,1.0,2
+2026-12-05 23:48:40,serles-triumph,serles-triumph,符文,16,194.69,32,Divine Orb,1.0,2
+2026-12-05 23:48:40,perfect-glacial-rune,perfect-glacial-rune,符文,8,97.35,16,Divine Orb,1.0,2
+2026-12-05 23:48:40,storm-rune,storm-rune,符文,0.0524,0.64,0.13,Divine Orb,1.0,2
+2026-12-05 23:48:40,glacial-rune,glacial-rune,符文,0.2198,2.67,0.62,Divine Orb,1.0,2
+2026-12-05 23:48:40,greater-rebirth-rune,greater-rebirth-rune,符文,0.0087,0.11,0.02,Exalted Orb,0.0026,2
+2026-12-05 23:48:40,greater-rune-of-tithing,greater-rune-of-tithing,符文,4.33,52.69,8.67,Divine Orb,1.0,2
+2026-12-05 23:48:40,lesser-body-rune,lesser-body-rune,符文,0.0411,0.5,0.08,Exalted Orb,0.0026,2
+2026-12-05 23:48:40,perfect-ward-rune,perfect-ward-rune,符文,10,121.68,26.67,Divine Orb,1.0,2
+2026-12-05 23:48:40,the-greatwolfs-rune-of-claws,the-greatwolfs-rune-of-claws,符文,0.7059,8.59,2.0,Divine Orb,1.0,2
+2026-12-05 23:48:40,ancient-rune-of-splinters,ancient-rune-of-splinters,符文,0.8571,10.43,1.0,Chaos Orb,0.0822,1
+2026-12-05 23:48:40,body-rune,body-rune,符文,0.8054,9.8,1.34,Divine Orb,1.0,1
+2026-12-05 23:48:40,courtesan-mannans-rune-of-cruelty,courtesan-mannans-rune-of-cruelty,符文,0.5556,6.76,0.83,Divine Orb,1.0,1
+2026-12-05 23:48:40,craiceanns-rune-of-recovery,craiceanns-rune-of-recovery,符文,0.2363,2.88,0.35,Divine Orb,1.0,1
+2026-12-05 23:48:40,fenumus-rune-of-agony,fenumus-rune-of-agony,符文,2.12,25.8,2.83,Divine Orb,1.0,1
+2026-12-05 23:48:40,greater-resolve-rune,greater-resolve-rune,符文,0.0494,0.6,0.08,Exalted Orb,0.0026,1
+2026-12-05 23:48:40,lesser-desert-rune,lesser-desert-rune,符文,0.1479,1.8,0.25,Divine Orb,1.0,1
+2026-12-05 23:48:40,perfect-body-rune,perfect-body-rune,符文,8,97.35,13.33,Divine Orb,1.0,1
+2026-12-05 23:48:40,thane-grannells-rune-of-mastery,thane-grannells-rune-of-mastery,符文,0.7273,8.85,1.33,Divine Orb,1.0,1
+2026-12-05 23:48:40,voranas-carnage,voranas-carnage,符文,0.6986,8.5,0.7,Divine Orb,1.0,1
+2026-12-05 23:48:40,warding-rune-of-heart,warding-rune-of-heart,符文,0.4109,5.0,0.55,Divine Orb,1.0,1
+2026-12-05 23:48:40,desert-rune,desert-rune,符文,0.5,6.08,0.5,Divine Orb,1.0,1
+2026-12-05 23:48:40,emergent-possibility,emergent-possibility,符文,62.14,756.15,72.5,Divine Orb,1.0,1
+2026-12-05 23:48:40,iron-rune,iron-rune,符文,0.2304,2.8,0.42,Divine Orb,1.0,1
+2026-12-05 23:48:40,perfect-inspiration-rune,perfect-inspiration-rune,符文,9.91,120.59,18.17,Divine Orb,1.0,1
+2026-12-05 23:48:40,resolve-rune,resolve-rune,符文,0.5,6.08,0.67,Divine Orb,1.0,1
+2026-12-05 23:48:40,greater-body-rune,greater-body-rune,符文,0.2141,2.61,0.39,Divine Orb,1.0,1
+2026-12-05 23:48:40,greater-charging-rune,greater-charging-rune,符文,1.12,13.63,1.5,Divine Orb,1.0,1
+2026-12-05 23:48:40,katlas-gloom,katlas-gloom,符文,1.78,21.66,2.67,Divine Orb,1.0,1
+2026-12-05 23:48:40,lesser-storm-rune,lesser-storm-rune,符文,1,12.17,1,Divine Orb,1.0,1
+2026-12-05 23:48:40,passion-of-aldur,passion-of-aldur,符文,0.0411,0.5,0.04,Exalted Orb,0.0026,1
+2026-12-05 23:48:40,rune-of-accumulation,rune-of-accumulation,符文,0.3333,4.06,0.33,Divine Orb,1.0,1
+2026-12-05 23:48:40,rune-of-renown,rune-of-renown,符文,0.5714,6.95,0.67,Divine Orb,1.0,1
+2026-12-05 23:48:40,rune-of-the-prism,rune-of-the-prism,符文,0.8571,10.43,1.0,Chaos Orb,0.0822,1
+2026-12-05 23:48:40,saqawals-rune-of-memory,saqawals-rune-of-memory,符文,1,12.17,1,Divine Orb,1.0,1
+2026-12-05 23:48:40,adept-rune,adept-rune,符文,0.0896,1.09,0.04,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-animosity,ancient-rune-of-animosity,符文,0.0822,1.0,0.01,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-control,ancient-rune-of-control,符文,0.0026,0.03,0.0,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,ancient-rune-of-detonation,ancient-rune-of-detonation,符文,0.1293,1.57,0.04,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-dueling,ancient-rune-of-dueling,符文,0.3333,4.06,0.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-prowess,ancient-rune-of-prowess,符文,0.0051,0.06,0.0,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,ancient-rune-of-the-horde,ancient-rune-of-the-horde,符文,0.1233,1.5,0.04,Divine Orb,1.0,0
+2026-12-05 23:48:40,betrayal-of-aldur,betrayal-of-aldur,符文,0.4931,6.0,0.33,Divine Orb,1.0,0
+2026-12-05 23:48:40,breath-of-aldur,breath-of-aldur,符文,0.6143,7.48,0.2,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-decay,ancient-rune-of-decay,符文,0.1644,2.0,0.03,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-discovery,ancient-rune-of-discovery,符文,0.1644,2.0,0.03,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-witchcraft,ancient-rune-of-witchcraft,符文,0.1233,1.5,0.04,Divine Orb,1.0,0
+2026-12-05 23:48:40,fenumus-rune-of-draining,fenumus-rune-of-draining,符文,0.1113,1.35,0.07,Divine Orb,1.0,0
+2026-12-05 23:48:40,lesser-resolve-rune,lesser-resolve-rune,符文,0.6081,7.4,0.51,Divine Orb,1.0,0
+2026-12-05 23:48:40,rune-of-acrobatics,rune-of-acrobatics,符文,1.04,12.66,0.52,Divine Orb,1.0,0
+2026-12-05 23:48:40,rune-of-consistency,rune-of-consistency,符文,0.1654,2.01,0.14,Divine Orb,1.0,0
+2026-12-05 23:48:40,saqawals-rune-of-erosion,saqawals-rune-of-erosion,符文,1,12.17,0.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,thane-girts-rune-of-wildness,thane-girts-rune-of-wildness,符文,0.5,6.08,0.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,warding-rune-of-hollowing,warding-rune-of-hollowing,符文,0.226,2.75,0.15,Divine Orb,1.0,0
+2026-12-05 23:48:40,warding-rune-of-stability,warding-rune-of-stability,符文,1,12.17,0.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-shattering,ancient-rune-of-shattering,符文,1,12.17,0.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,ancient-rune-of-the-titan,ancient-rune-of-the-titan,符文,1,12.17,0.33,Divine Orb,1.0,0
+2026-12-05 23:48:40,perfect-vision-rune,perfect-vision-rune,符文,10,121.68,3.33,Divine Orb,1.0,0
+2026-12-05 23:48:40,robust-rune,robust-rune,符文,1,12.17,0.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,thane-lelds-rune-of-spring,thane-lelds-rune-of-spring,符文,0.5,6.08,0.33,Divine Orb,1.0,0
+2026-12-05 23:48:40,warding-rune-of-equinox,warding-rune-of-equinox,符文,1,12.17,0.5,Divine Orb,1.0,0
+2026-12-05 23:48:40,emergent-instinct,emergent-instinct,符文,12,146.02,2.0,Divine Orb,1.0,0
+2026-12-05 23:48:40,emergent-protection,emergent-protection,符文,4,48.67,0.67,Divine Orb,1.0,0
+2026-12-05 23:48:40,emergent-vigour,emergent-vigour,符文,33.25,404.6,22.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,lesser-ward-rune,lesser-ward-rune,符文,0.256,3.12,0.04,Divine Orb,1.0,0
+2026-12-05 23:48:40,farruls-rune-of-grace,farruls-rune-of-grace,符文,0.1316,1.6,0.11,Divine Orb,1.0,0
+2026-12-05 23:48:40,greater-rune-of-alacrity,greater-rune-of-alacrity,符文,13,158.19,10.83,Divine Orb,1.0,0
+2026-12-05 23:48:40,greater-stone-rune,greater-stone-rune,符文,0.0013,0.02,0.0,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,ire-of-aldur,ire-of-aldur,符文,0.5,6.08,0.33,Divine Orb,1.0,0
+2026-12-05 23:48:40,lady-hestras-rune-of-winter,lady-hestras-rune-of-winter,符文,0.0822,1.0,0.01,Divine Orb,1.0,0
+2026-12-05 23:48:40,lesser-adept-rune,lesser-adept-rune,符文,0.0128,0.16,0.0,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,lesser-glacial-rune,lesser-glacial-rune,符文,0.256,3.12,0.21,Divine Orb,1.0,0
+2026-12-05 23:48:40,mind-rune,mind-rune,符文,0.0205,0.25,0.0,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,perfect-adept-rune,perfect-adept-rune,符文,11.33,137.87,5.67,Divine Orb,1.0,0
+2026-12-05 23:48:40,perfect-resolve-rune,perfect-resolve-rune,符文,9,109.52,7.5,Divine Orb,1.0,0
+2026-12-05 23:48:40,perfect-robust-rune,perfect-robust-rune,符文,10,121.68,5.0,Divine Orb,1.0,0
+2026-12-05 23:48:40,rune-of-culmination,rune-of-culmination,符文,1,12.17,0.17,Divine Orb,1.0,0
+2026-12-05 23:48:40,rune-of-reach,rune-of-reach,符文,0.6399,7.79,0.11,Divine Orb,1.0,0
+2026-12-05 23:48:40,rune-of-the-hunt,rune-of-the-hunt,符文,1,12.17,0.83,Divine Orb,1.0,0
+2026-12-05 23:48:40,thane-myrks-rune-of-summer,thane-myrks-rune-of-summer,符文,0.0411,0.5,0.01,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,warding-rune-of-annihilation,warding-rune-of-annihilation,符文,0.3013,3.67,0.15,Divine Orb,1.0,0
+2026-12-05 23:48:40,warding-rune-of-bodyguards,warding-rune-of-bodyguards,符文,0.2055,2.5,0.07,Divine Orb,1.0,0
+2026-12-05 23:48:40,warding-rune-of-disintegration,warding-rune-of-disintegration,符文,0.5,6.08,0.33,Divine Orb,1.0,0
+2026-12-05 23:48:40,warding-rune-of-nourishment,warding-rune-of-nourishment,符文,0.4,4.87,0.33,Divine Orb,1.0,0
+2026-12-05 23:48:40,warding-rune-of-protection,warding-rune-of-protection,符文,0.1024,1.25,0.03,Divine Orb,1.0,0
+2026-12-05 23:48:40,ward-rune,ward-rune,符文,0.0256,0.31,0.02,Exalted Orb,0.0026,0

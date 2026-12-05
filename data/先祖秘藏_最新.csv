@@ -1,17 +1,17 @@
-﻿时间,物品名称(英文),单价(原值),标准交易量,每小时估算成交件数
-2026-12-05 23:05:45,expedition-logbook,0.2504,53.67,214
-2026-12-05 23:05:45,uhtreds-saga,1.31,34.67,26
-2026-12-05 23:05:45,medveds-saga,0.4211,9.33,22
-2026-12-05 23:05:45,crackling-flux,0.1481,2.67,18
-2026-12-05 23:05:45,chilling-flux,0.1604,2.83,17
-2026-12-05 23:05:45,blazing-flux,0.1071,1.5,14
-2026-12-05 23:05:45,voranas-saga,0.3146,4.67,14
-2026-12-05 23:05:45,void-flux,0.3621,3.5,9
-2026-12-05 23:05:45,perfect-flux,90.21,631.5,7
-2026-12-05 23:05:45,olroths-saga,0.8684,5.5,6
-2026-12-05 23:05:45,thaumaturgic-flux-19,0.217,0.217,1
-2026-12-05 23:05:45,thaumaturgic-flux-20,0.875,1.17,1
-2026-12-05 23:05:45,thaumaturgic-flux-16,0.0155,0.002575,0
-2026-12-05 23:05:45,thaumaturgic-flux-18,0.1545,0.07725,0
-2026-12-05 23:05:45,thaumaturgic-flux-13,0.0257,0.004292,0
-2026-12-05 23:05:45,thaumaturgic-flux-15,0.0052,0.0008583,0
+﻿时间,物品ID,物品名称,分类,价格(神圣石),价格(混沌石),成交量(标准/神圣石),主要交易货币,主要货币->神圣石折算,每小时估算成交件数
+2026-12-05 23:48:40,expedition-logbook,expedition-logbook,先祖秘藏,0.264,3.21,55.83,Divine Orb,1.0,211
+2026-12-05 23:48:40,uhtreds-saga,uhtreds-saga,先祖秘藏,1.27,15.45,46.5,Divine Orb,1.0,36
+2026-12-05 23:48:40,medveds-saga,medveds-saga,先祖秘藏,0.3426,4.17,6.17,Divine Orb,1.0,18
+2026-12-05 23:48:40,blazing-flux,blazing-flux,先祖秘藏,0.1124,1.37,1.67,Divine Orb,1.0,14
+2026-12-05 23:48:40,voranas-saga,voranas-saga,先祖秘藏,0.3,3.65,4.0,Divine Orb,1.0,13
+2026-12-05 23:48:40,chilling-flux,chilling-flux,先祖秘藏,0.1216,1.48,1.5,Divine Orb,1.0,12
+2026-12-05 23:48:40,crackling-flux,crackling-flux,先祖秘藏,0.1148,1.4,1.17,Divine Orb,1.0,10
+2026-12-05 23:48:40,void-flux,void-flux,先祖秘藏,0.3621,4.41,3.5,Divine Orb,1.0,9
+2026-12-05 23:48:40,olroths-saga,olroths-saga,先祖秘藏,0.7917,9.63,6.33,Divine Orb,1.0,7
+2026-12-05 23:48:40,perfect-flux,perfect-flux,先祖秘藏,90.1,1096.37,600.7,Divine Orb,1.0,6
+2026-12-05 23:48:40,thaumaturgic-flux-20,thaumaturgic-flux-20,先祖秘藏,0.8571,10.43,1.0,Chaos Orb,0.0822,1
+2026-12-05 23:48:40,thaumaturgic-flux-16,thaumaturgic-flux-16,先祖秘藏,0.0154,0.19,0.0,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,thaumaturgic-flux-18,thaumaturgic-flux-18,先祖秘藏,0.1472,1.79,0.1,Divine Orb,1.0,0
+2026-12-05 23:48:40,thaumaturgic-flux-19,thaumaturgic-flux-19,先祖秘藏,0.0186,0.23,0.01,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,thaumaturgic-flux-13,thaumaturgic-flux-13,先祖秘藏,0.0256,0.31,0.0,Exalted Orb,0.0026,0
+2026-12-05 23:48:40,thaumaturgic-flux-15,thaumaturgic-flux-15,先祖秘藏,0.0218,0.26,0.01,Exalted Orb,0.0026,0
