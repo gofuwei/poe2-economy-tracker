@@ -16,7 +16,9 @@ def build():
             cat = row["category"]
             name = row["name"]
             time_str = row["timestamp"]
-            price = float(row["price"])
+            
+            # 💡 核心修复：将 row["price"] 改为 row["price_div"]
+            price = float(row["price_div"])
             est_trades = float(row.get("est_trades", 0))
             
             raw_data[cat][name]["time"].append(time_str)
@@ -72,7 +74,7 @@ def generate_html(final_data):
                 <thead>
                     <tr>
                         <th>物品名称 (English)</th>
-                        <th onclick="changeSort('latest_price')">单价 (原值) <span id="sort-icon-price"></span></th>
+                        <th onclick="changeSort('latest_price')">单价 (神圣石) <span id="sort-icon-price"></span></th>
                         <th onclick="changeSort('latest_trades')">每小时估算成交件数 <span id="sort-icon-trades"></span></th>
                     </tr>
                 </thead>
@@ -133,7 +135,7 @@ def generate_html(final_data):
                     const tr = document.createElement('tr');
                     tr.innerHTML = `
                         <td>${item.name}</td>
-                        <td>${item.latest_price.toFixed(2)}</td>
+                        <td>${item.latest_price.toFixed(4)} <span style="color:#d4af37;font-size:12px;">Div</span></td>
                         <td>${item.latest_trades.toFixed(0)}</td>
                     `;
                     tr.onclick = () => renderChart(item);
@@ -149,12 +151,25 @@ def generate_html(final_data):
                 
                 const option = {
                     title: { text: item.name + ' 历史走势', left: 'center', top: 0, textStyle: {fontSize: 16} },
-                    tooltip: { trigger: 'axis' },
+                    tooltip: { 
+                        trigger: 'axis',
+                        formatter: function(params) {
+                            let res = params[0].name + '<br/>';
+                            params.forEach(p => {
+                                if (p.seriesName === '单价') {
+                                    res += `${p.marker} ${p.seriesName}: ${p.value.toFixed(4)} 神圣石<br/>`;
+                                } else {
+                                    res += `${p.marker} ${p.seriesName}: ${p.value.toFixed(0)}<br/>`;
+                                }
+                            });
+                            return res;
+                        }
+                    },
                     legend: { data: ['单价', '估算成交件数'], top: 25 },
                     grid: { top: 70, bottom: 30, left: 50, right: 50 },
                     xAxis: { type: 'category', data: hist.time },
                     yAxis: [
-                        { type: 'value', name: '单价', scale: true },
+                        { type: 'value', name: '单价(Div)', scale: true },
                         { type: 'value', name: '件数', scale: true }
                     ],
                     series: [
