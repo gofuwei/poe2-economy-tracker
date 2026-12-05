@@ -9,7 +9,6 @@ from curl_cffi import requests as curl_requests
 LEAGUE_NAME = "Forbidden Rites" 
 BASE_URL = "https://poe.ninja/poe2/api/economy"
 
-# 所有分类统一走 exchange 端点
 CATEGORIES = {
     "通货": {"type": "Currency"},
     "碎片": {"type": "Fragments"},          
@@ -43,7 +42,6 @@ def get_league_id(target_name):
     return target_name
 
 def get_rates(league_id):
-    """获取核心货币的换算汇率（以神圣石为基准 1.0）"""
     url = f"{BASE_URL}/exchange/current/overview?league={league_id}&type=Currency"
     rates = {"Divine Orb": 1.0, "Chaos Orb": 0.08, "Exalted Orb": 0.002}
     try:
@@ -63,7 +61,6 @@ def get_rates(league_id):
 def fetch_category(league_id, type_name):
     url = f"{BASE_URL}/exchange/current/overview?league={league_id}&type={type_name}"
     print(f"请求地址: {url}")
-    
     for attempt in range(3):
         try:
             time.sleep(1.5)
@@ -91,10 +88,9 @@ def process_and_report(data, category_name, timestamp, rates):
     latest_file = f"data/{category_name}_最新.csv"
     history_file = "data/历史数据.csv"
     
-    # 💡 修改了表头，表达更直白
     header = [
         "时间", "物品ID", "物品名称", "分类", 
-        "价格(神圣石)", "价格(混沌石)", "成交量(标准/神圣石)", 
+        "价格(神圣石)", "价格(混沌石)", "价格(主要交易货币)", "成交量(标准/神圣石)", 
         "主要交易货币", "1神圣石折算主要货币数", "每小时估算成交件数"
     ]
     
@@ -113,66 +109,63 @@ def process_and_report(data, category_name, timestamp, rates):
     for line in lines:
         item_id = line.get("id")
         en_name = id_to_name.get(item_id) or line.get("name") or line.get("currencyTypeName") or item_id
-        
-        if not en_name: 
-            continue
+        if not en_name: continue
             
-        # API 返回的 primaryValue 默认是以神圣石 (Divine) 为基准
         price_div = line.get("primaryValue", 0) or line.get("chaosValue") or 0
         vol_div = line.get("volumePrimaryValue", 0) or line.get("count") or line.get("volume") or 0
         
         if price_div > 0:
-            # 1. 换算为混沌石单价
             price_chaos = price_div / chaos_rate if chaos_rate > 0 else 0
             
-            # 2. 判断主要交易货币
+            # 判断主要交易货币
             primary_currency = "Divine Orb"
             if price_div < 1 and price_chaos > 10:
                 primary_currency = "Chaos Orb"
             elif price_div < 0.05: 
                 primary_currency = "Exalted Orb"
                 
-            # 3. 主要货币 -> 神圣石 的比例
+            # 换算主要交易货币的单价
             if primary_currency == "Divine Orb":
                 div_to_primary_rate = 1.0
+                price_primary = price_div
             elif primary_currency == "Chaos Orb":
                 div_to_primary_rate = 1.0 / chaos_rate if chaos_rate > 0 else 0
+                price_primary = price_chaos
             else:
                 div_to_primary_rate = 1.0 / exalted_rate if exalted_rate > 0 else 0
+                price_primary = price_div * div_to_primary_rate
                 
-            # 4. 计算件数
             est_trades = int(vol_div / price_div)
             
             rows.append([
                 timestamp, item_id, en_name, category_name,
-                round(price_div, 4), round(price_chaos, 2), round(vol_div, 2),
+                round(price_div, 4), round(price_chaos, 2), round(price_primary, 2), round(vol_div, 2),
                 primary_currency, round(div_to_primary_rate, 2), est_trades
             ])
 
     if not rows: return
-
-    rows.sort(key=lambda x: x[9], reverse=True)
+    rows.sort(key=lambda x: x[10], reverse=True)
     
+    # 写入最新快照
     with open(latest_file, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(header)
         writer.writerows(rows)
         
-    # 历史记录保持原样，供看板读取
-    history_header = ["timestamp", "category", "id", "name", "price_div", "volume_div", "est_trades"]
+    # 写入历史记录 (追加了 primary_currency 和 price_primary)
+    history_header = ["timestamp", "category", "id", "name", "price_div", "price_primary", "primary_currency", "volume_div", "est_trades"]
     file_exists = os.path.exists(history_file)
     with open(history_file, "a", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         if not file_exists:
             writer.writerow(history_header)
         for r in rows:
-            writer.writerow([r[0], r[3], r[1], r[2], r[4], r[6], r[9]])
+            writer.writerow([r[0], r[3], r[1], r[2], r[4], r[6], r[8], r[7], r[10]])
             
     print(f"  └─> {category_name} 生成成功，共 {len(rows)} 条数据。")
 
 def main():
     timestamp = (datetime.utcnow() + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S")
-    
     league_id = get_league_id(LEAGUE_NAME)
     print(f"当前 PoE2 赛季 [{league_id}]")
     
