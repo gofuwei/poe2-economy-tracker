@@ -1,7 +1,7 @@
 name: POE2 Economy Tracker
 
 on:
-  workflow_dispatch:  # 完全依赖外部触发（如 cron-job.org）
+  workflow_dispatch:  
 
 permissions:
   contents: write
@@ -32,5 +32,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ docs/
-          git diff --staged --quiet || git commit -m "Update POE2 data $(date -u +%F_%H:%M)"
+          # 💡 强制使用北京时间进行 commit message 生成
+          export TZ='Asia/Shanghai'
+          git diff --staged --quiet || git commit -m "Update POE2 data $(date +%F_%H:%M)"
           git push
