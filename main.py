@@ -127,8 +127,8 @@ NAME_MAPPING = {
     "kurgals-gaze": "古加尔的凝视",
     "gnawed-collarbone": "啃噬锁骨",
     "ulamans-gaze": "乌拉曼的凝视",
-# UncutGems（未切割宝石）
-UNCUT_GEMS_MAPPING = {
+
+    # ================= 未切割宝石 (UncutGems) =================
     # Uncut Skill Gem（未切割的技能宝石）
     "uncut-skill-gem-1": "未切割的技能宝石（等级 1）",
     "uncut-skill-gem-2": "未切割的技能宝石（等级 2）",
