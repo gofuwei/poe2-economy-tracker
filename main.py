@@ -127,6 +127,58 @@ NAME_MAPPING = {
     "kurgals-gaze": "古加尔的凝视",
     "gnawed-collarbone": "啃噬锁骨",
     "ulamans-gaze": "乌拉曼的凝视",
+# UncutGems（未切割宝石）
+UNCUT_GEMS_MAPPING = {
+    # Uncut Skill Gem（未切割的技能宝石）
+    "uncut-skill-gem-1": "未切割的技能宝石（等级 1）",
+    "uncut-skill-gem-2": "未切割的技能宝石（等级 2）",
+    "uncut-skill-gem-3": "未切割的技能宝石（等级 3）",
+    "uncut-skill-gem-4": "未切割的技能宝石（等级 4）",
+    "uncut-skill-gem-5": "未切割的技能宝石（等级 5）",
+    "uncut-skill-gem-6": "未切割的技能宝石（等级 6）",
+    "uncut-skill-gem-7": "未切割的技能宝石（等级 7）",
+    "uncut-skill-gem-8": "未切割的技能宝石（等级 8）",
+    "uncut-skill-gem-9": "未切割的技能宝石（等级 9）",
+    "uncut-skill-gem-10": "未切割的技能宝石（等级 10）",
+    "uncut-skill-gem-11": "未切割的技能宝石（等级 11）",
+    "uncut-skill-gem-12": "未切割的技能宝石（等级 12）",
+    "uncut-skill-gem-13": "未切割的技能宝石（等级 13）",
+    "uncut-skill-gem-14": "未切割的技能宝石（等级 14）",
+    "uncut-skill-gem-15": "未切割的技能宝石（等级 15）",
+    "uncut-skill-gem-16": "未切割的技能宝石（等级 16）",
+    "uncut-skill-gem-17": "未切割的技能宝石（等级 17）",
+    "uncut-skill-gem-18": "未切割的技能宝石（等级 18）",
+    "uncut-skill-gem-19": "未切割的技能宝石（等级 19）",
+    "uncut-skill-gem-20": "未切割的技能宝石（等级 20）",
+
+    # Uncut Spirit Gem（未切割的精魂宝石）
+    "uncut-spirit-gem-1": "未切割的精魂宝石（等级 1）",
+    "uncut-spirit-gem-2": "未切割的精魂宝石（等级 2）",
+    "uncut-spirit-gem-3": "未切割的精魂宝石（等级 3）",
+    "uncut-spirit-gem-4": "未切割的精魂宝石（等级 4）",
+    "uncut-spirit-gem-5": "未切割的精魂宝石（等级 5）",
+    "uncut-spirit-gem-6": "未切割的精魂宝石（等级 6）",
+    "uncut-spirit-gem-7": "未切割的精魂宝石（等级 7）",
+    "uncut-spirit-gem-8": "未切割的精魂宝石（等级 8）",
+    "uncut-spirit-gem-9": "未切割的精魂宝石（等级 9）",
+    "uncut-spirit-gem-10": "未切割的精魂宝石（等级 10）",
+    "uncut-spirit-gem-11": "未切割的精魂宝石（等级 11）",
+    "uncut-spirit-gem-12": "未切割的精魂宝石（等级 12）",
+    "uncut-spirit-gem-13": "未切割的精魂宝石（等级 13）",
+    "uncut-spirit-gem-14": "未切割的精魂宝石（等级 14）",
+    "uncut-spirit-gem-15": "未切割的精魂宝石（等级 15）",
+    "uncut-spirit-gem-16": "未切割的精魂宝石（等级 16）",
+    "uncut-spirit-gem-17": "未切割的精魂宝石（等级 17）",
+    "uncut-spirit-gem-18": "未切割的精魂宝石（等级 18）",
+    "uncut-spirit-gem-19": "未切割的精魂宝石（等级 19）",
+    "uncut-spirit-gem-20": "未切割的精魂宝石（等级 20）",
+
+    # Uncut Support Gem（未切割的辅助宝石）
+    "uncut-support-gem-1": "未切割的辅助宝石（等级 1）",
+    "uncut-support-gem-2": "未切割的辅助宝石（等级 2）",
+    "uncut-support-gem-3": "未切割的辅助宝石（等级 3）",
+    "uncut-support-gem-4": "未切割的辅助宝石（等级 4）",
+    "uncut-support-gem-5": "未切割的辅助宝石（等级 5）",
 }
 
 def get_league_id(target_name):
