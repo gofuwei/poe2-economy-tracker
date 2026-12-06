@@ -244,6 +244,8 @@ NAME_MAPPING = {
     "perfect-essence-of-insulation": "完美绝缘精华",
     "perfect-essence-of-seeking": "完美寻觅精华",
     "perfect-essence-of-thawing": "完美熔解精华",
+    "essence-of-ice": "冰霜精华",
+
 
     # ================= 血脉辅助宝石 (LineageSupportGems) =================
     "rakiatas-flow": "拉其塔之流",
@@ -405,6 +407,8 @@ NAME_MAPPING = {
     "soul-core-of-tzamoto": "提扎墨脱的灵核",
     "tacatis-soul-core-of-affliction": "塔卡提的折磨灵核",
     "zalatls-soul-core-of-insulation": "扎拉迪的绝缘灵核",
+    "jiquanis-soul-core-of-automation": "佳华尼的自动灵核",
+    "jiquanis-soul-core-of-rallying": "佳华尼的集结灵核",
 
 }
 
