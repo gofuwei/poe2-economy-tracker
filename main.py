@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from curl_cffi import requests as curl_requests
 
 # ================= 配置区 =================
-LEAGUE_NAME = "Forbidden Rites" 
+LEAGUE_NAME = "Conquerors of Wraeclast" 
 BASE_URL = "https://poe.ninja/poe2/api/economy"
 
 # 所有分类统一走 exchange 端点
