@@ -22,11 +22,10 @@ CATEGORIES = {
     "符文": {"type": "Runes"},              
     "预兆": {"type": "Ritual"},             
     "先祖秘藏": {"type": "Expedition"},     
-    "液化情感": {"type": "Delirium"},       
+    "液化情感": {"type": "Delirium"},                 
     "催化剂": {"type": "Breach"},           
-    "维金": {"type": "Verisium"}         
-    # 新增分类
-    "锻造印记与鲜血印记": {"type": "Forgemarks"},
+    "维金": {"type": "Verisium"},
+    "锻造印记与鲜血印记": {"type": "Forgemarks"}
 }
 
 # 📖 PoE2 物品翻译字典 (完全基于你提供的 API 名称)
