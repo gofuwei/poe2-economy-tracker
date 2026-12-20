@@ -24,7 +24,9 @@ CATEGORIES = {
     "先祖秘藏": {"type": "Expedition"},     
     "液化情感": {"type": "Delirium"},       
     "催化剂": {"type": "Breach"},           
-    "维金": {"type": "Verisium"}            
+    "维金": {"type": "Verisium"}         
+    # 新增分类
+    "锻造印记与鲜血印记": {"type": "Forgemarks"},
 }
 
 # 📖 PoE2 物品翻译字典 (完全基于你提供的 API 名称)
@@ -673,6 +675,29 @@ NAME_MAPPING = {
     "medveds-crest-of-the-circle": "梅德维德的圆环徽记",
     "voranas-crest-of-the-scythe": "沃拉娜的镰刀徽记",
     "verisium": "维金",
+
+    # ================= 锻造印记与鲜血印记 (Forgemarks) =================
+    # --- 13 种 Forgemarks ---
+    "crimson-iron": "腥红铁锭（锻造印记）",
+    "sanguine-iron": "绯红铁锭（高阶锻造印记）",
+    "sovereign-iron": "君王铁锭（完美锻造印记）",
+    "crimson-copper": "腥红铜锭（升级锻造印记）",
+    "scarlet-hide": "鲜红皮革（锻造印记）",
+    "incurable-hide": "无救皮革（高阶锻造印记）",
+    "undying-hide": "不死皮革（完美锻造印记）",
+    "crimson-leather": "腥红皮革（升级锻造印记）",
+    "vermilion-gold": "朱红金锭（锻造印记）",
+    "auric-gold": "灿烂金锭（高阶锻造印记）",
+    "eternal-gold": "永恒金锭（完美锻造印记）",
+    "crimson-silver": "腥红银锭（升级锻造印记）",
+    "raw-bloodstone": "粗劣血石",
+
+    # --- 5 种 Bloodmarks / Bloodvials ---
+    "bloodvial-of-komaki": "科马凯的血瓶（鲜血印记）",
+    "bloodvial-of-eldra": "艾尔德拉的血瓶（鲜血印记）",
+    "bloodvial-of-rithva": "瑞瑟瓦的血瓶（鲜血印记）",
+    "bloodvial-of-sevira": "瑟薇拉的血瓶（鲜血印记）",
+    "bloodstone-of-sevira": "瑟薇拉的血石（鲜血印记）",
 }
 
 def get_league_id(target_name):
